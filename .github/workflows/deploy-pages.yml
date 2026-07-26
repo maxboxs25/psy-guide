@@ -1,0 +1,68 @@
+name: Deploy psychologist guide
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+      - robots.txt
+      - .github/workflows/deploy-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: psychologist-guide-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build and validate isolated artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp robots.txt _site/robots.txt
+          python - <<'PY'
+          from pathlib import Path
+
+          site = Path("_site")
+          files = sorted(str(path.relative_to(site)) for path in site.rglob("*") if path.is_file())
+          html = (site / "index.html").read_text(encoding="utf-8")
+          robots = (site / "robots.txt").read_text(encoding="utf-8")
+
+          assert files == ["index.html", "robots.txt"], files
+          assert '<meta name="robots" content="noindex, nofollow, noarchive">' in html
+          assert '<meta name="guide-version" content="1.3">' in html
+          assert "3a9b1700e62781fb8b5acfaf13f94edf" in html
+          assert "3a8b1700e627816983a4dc31a82391fc" not in html
+          assert robots == "User-agent: *\nDisallow: /\n"
+          print("PUBLIC_GUIDE_OK version=1.3 files=index.html,robots.txt")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

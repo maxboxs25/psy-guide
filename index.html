@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="guide-version" content="1.3">
+  <meta name="description" content="Подробная рабочая памятка психолога по PSY Bot, Notion, календарю, домашним заданиям и разбору сессий.">
+  <title>PSY Bot — рабочая памятка психолога</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-strong: #ebe4d8;
+      --surface: #fffdf8;
+      --surface-soft: #faf7f0;
+      --ink: #21312c;
+      --muted: #65716c;
+      --line: #d8d2c7;
+      --sage: #768f7d;
+      --sage-dark: #405f50;
+      --sage-pale: #e4ece5;
+      --eucalyptus: #2f695a;
+      --amber: #9c6b25;
+      --amber-pale: #f7ead2;
+      --rose: #9b514e;
+      --rose-pale: #f6e5e2;
+      --blue: #456b7a;
+      --blue-pale: #e3eef1;
+      --shadow: 0 16px 38px rgba(47, 55, 51, .09);
+      --radius: 22px;
+      --radius-sm: 13px;
+      --sidebar: 286px;
+      --content: 930px;
+      --serif: Iowan Old Style, Baskerville, Georgia, "Times New Roman", serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 26px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.62 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    button, input { font: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      transform: translateY(-150%);
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--sage-dark);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 30px 22px 24px;
+      border-right: 1px solid var(--line);
+      background: rgba(244, 240, 232, .96);
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--sage-dark);
+      font: 700 17px/1 var(--serif);
+      letter-spacing: -.03em;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      top: 9px;
+      left: 12px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .search {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .search:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(118, 143, 125, .15);
+    }
+
+    .clear-search {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: none;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .clear-search:hover { background: var(--paper-strong); }
+
+    .nav-label {
+      margin: 18px 8px 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .nav a {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: 6px;
+      align-items: start;
+      padding: 7px 9px;
+      border-radius: 10px;
+      color: #53605b;
+      font-size: 13px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="true"] {
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+    }
+
+    .nav-number {
+      color: var(--sage);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { border-color: var(--sage); }
+
+    .sidebar-note {
+      margin: 18px 4px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .content-shell {
+      min-width: 0;
+      padding: 34px clamp(26px, 5vw, 76px) 90px;
+    }
+
+    main {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 6vw, 70px);
+      border: 1px solid #d4dbd4;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -100px;
+      width: 270px;
+      height: 270px;
+      border: 42px solid var(--sage-pale);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--eucalyptus);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      font: 600 clamp(43px, 7vw, 78px)/.98 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    .hero-lead {
+      position: relative;
+      z-index: 1;
+      max-width: 670px;
+      margin: 24px 0 0;
+      color: #4e5e57;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 27px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .pill b { color: var(--ink); }
+
+    .command-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 0;
+    }
+
+    .command {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 253, 248, .75);
+    }
+
+    .command code {
+      color: var(--sage-dark);
+      font: 750 14px var(--mono);
+    }
+
+    .command span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .quick-access {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid #cbd7cd;
+      border-radius: 18px;
+      background: var(--sage-pale);
+    }
+
+    .quick-access-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 13px;
+    }
+
+    .quick-access-head strong {
+      display: block;
+      color: var(--sage-dark);
+      font-size: 15px;
+    }
+
+    .quick-access-head span {
+      display: block;
+      margin-top: 2px;
+      color: #5b7165;
+      font-size: 11px;
+    }
+
+    .quick-access-head small {
+      color: #6b7d73;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 11px;
+      border: 1px solid rgba(64, 95, 80, .18);
+      border-radius: 11px;
+      color: var(--sage-dark);
+      background: rgba(255, 253, 248, .84);
+      font-size: 11px;
+      font-weight: 780;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .quick-link::after {
+      content: "↗";
+      flex: 0 0 auto;
+      color: var(--sage);
+      font-size: 12px;
+    }
+
+    .quick-link:hover,
+    .quick-link:focus-visible {
+      border-color: var(--sage-dark);
+      outline: none;
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+
+    .quick-link.bot {
+      color: #fff;
+      border-color: var(--sage-dark);
+      background: var(--sage-dark);
+    }
+
+    .quick-link.bot::after { color: rgba(255, 255, 255, .72); }
+
+    .release-notes {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid #d9cba8;
+      border-radius: 18px;
+      background: #fff9eb;
+    }
+
+    .release-notes-head,
+    .release-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .release-notes-head strong {
+      color: #78531e;
+      font-size: 15px;
+    }
+
+    .release-notes-head span,
+    .release-entry-head time {
+      color: #8b7656;
+      font-size: 11px;
+    }
+
+    .release-entry {
+      margin-top: 12px;
+      padding: 15px 16px;
+      border: 1px solid rgba(156, 107, 37, .2);
+      border-radius: 13px;
+      background: rgba(255, 253, 248, .82);
+    }
+
+    .release-entry h3 {
+      font: 760 14px/1.35 var(--sans);
+      color: #654b21;
+    }
+
+    .release-entry ul,
+    .release-history ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: #6f6049;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .release-history {
+      border-color: rgba(156, 107, 37, .22);
+      background: rgba(255, 253, 248, .68);
+    }
+
+    .release-history summary {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      color: #78531e;
+      font-size: 12px;
+    }
+
+    .release-history summary::after {
+      top: 11px;
+      color: #78531e;
+      background: var(--amber-pale);
+    }
+
+    .release-history .details-body {
+      padding-top: 14px;
+    }
+
+    .release-history .history-item + .history-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(156, 107, 37, .18);
+    }
+
+    .history-item strong {
+      color: #654b21;
+      font-size: 12px;
+    }
+
+    .notion-link {
+      color: var(--eucalyptus);
+      font-weight: 720;
+      text-decoration-line: underline;
+      text-decoration-color: rgba(47, 105, 90, .35);
+      text-decoration-style: dashed;
+      text-underline-offset: 3px;
+    }
+
+    .notion-link::after {
+      content: "↗";
+      margin-left: 3px;
+      color: var(--sage);
+      font-size: .72em;
+      text-decoration: none;
+    }
+
+    .notion-link:hover,
+    .notion-link:focus-visible {
+      color: var(--sage-dark);
+      text-decoration-color: currentColor;
+      outline: none;
+    }
+
+    .search-summary {
+      display: none;
+      margin: 24px 0 -34px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--blue);
+      background: var(--blue-pale);
+      font-size: 13px;
+    }
+
+    .guide-section {
+      margin-top: 72px;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--sage);
+      font: 800 11px/1.2 var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font: 600 clamp(31px, 4.5vw, 48px)/1.08 var(--serif);
+      letter-spacing: -.03em;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin: 14px 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    h3 {
+      font: 650 25px/1.18 var(--serif);
+      letter-spacing: -.015em;
+    }
+
+    h4 {
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    p { margin: 10px 0 0; }
+
+    .lead-card,
+    .scenario,
+    .notion-card,
+    .plain-card,
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .lead-card { padding: 28px; }
+
+    .rule-grid,
+    .card-grid,
+    .notion-grid,
+    .two-col {
+      display: grid;
+      gap: 14px;
+    }
+
+    .rule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .notion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .rule {
+      min-height: 175px;
+      padding: 22px;
+      border-radius: 18px;
+      color: #fff;
+      background: var(--sage-dark);
+    }
+
+    .rule:nth-child(2) { background: var(--blue); }
+    .rule:nth-child(3) { background: #705d4e; }
+
+    .rule-number {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 23px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      font: 700 12px var(--mono);
+    }
+
+    .rule strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .rule p {
+      color: rgba(255, 255, 255, .78);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      align-items: stretch;
+      margin-top: 16px;
+    }
+
+    .flow-step {
+      position: relative;
+      min-width: 0;
+      padding: 18px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      color: var(--sage-dark);
+      background: var(--paper);
+      font-size: 12px;
+      transform: translateY(-50%);
+    }
+
+    .flow-step b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--sage-dark);
+      font-size: 12px;
+    }
+
+    .flow-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding: 19px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .day-row:first-child { border-top: 0; }
+
+    .day-time {
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .day-row strong { font-size: 15px; }
+
+    .day-row p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .scenario {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .scenario-head {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .scenario-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font: 700 14px var(--mono);
+    }
+
+    .scenario-head p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tag.manual { color: var(--amber); background: var(--amber-pale); }
+    .tag.limit { color: var(--rose); background: var(--rose-pale); }
+
+    .scenario-body { padding: 24px; }
+
+    .step-list,
+    .check-list,
+    .compact-list {
+      margin: 13px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-list {
+      counter-reset: steps;
+    }
+
+    .step-list > li {
+      position: relative;
+      padding: 0 0 19px 43px;
+      counter-increment: steps;
+    }
+
+    .step-list > li:last-child { padding-bottom: 0; }
+
+    .step-list > li::before {
+      content: counter(steps);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid #c6d2c8;
+      border-radius: 50%;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font: 750 11px var(--mono);
+    }
+
+    .step-list > li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 31px;
+      bottom: 3px;
+      left: 13px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .step-list strong { font-size: 14px; }
+
+    .step-list p,
+    .compact-list li,
+    .check-list li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .check-list > li,
+    .compact-list > li {
+      position: relative;
+      padding: 5px 0 5px 26px;
+    }
+
+    .check-list > li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--eucalyptus);
+      font-weight: 900;
+    }
+
+    .compact-list > li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .choice {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface-soft);
+    }
+
+    .choice strong {
+      display: block;
+      color: var(--sage-dark);
+      font-size: 13px;
+    }
+
+    .choice p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .callout {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 13px;
+      margin-top: 18px;
+      padding: 17px 18px;
+      border-radius: 15px;
+      color: #654b21;
+      background: var(--amber-pale);
+    }
+
+    .callout.danger { color: #7a3734; background: var(--rose-pale); }
+    .callout.info { color: #315764; background: var(--blue-pale); }
+    .callout.ok { color: #315d4e; background: var(--sage-pale); }
+
+    .callout-symbol {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .callout strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .callout p {
+      margin-top: 4px;
+      color: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: .9;
+    }
+
+    code, .field {
+      padding: 2px 6px;
+      border: 1px solid #d8ded8;
+      border-radius: 6px;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font: 650 .88em var(--mono);
+      overflow-wrap: anywhere;
+    }
+
+    .plain-card,
+    .notion-card { padding: 22px; }
+
+    .plain-card p,
+    .notion-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notion-card .db-name {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: var(--surface);
+      background: var(--sage-dark);
+      font: 750 12px var(--mono);
+    }
+
+    .notion-card ul { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    th {
+      color: var(--sage-dark);
+      background: var(--surface-soft);
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    td:first-child { font-weight: 700; }
+    td p { margin: 0; color: var(--muted); }
+
+    .field-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .field-row {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-soft);
+    }
+
+    .field-row strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .field-row p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    details {
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    summary {
+      position: relative;
+      padding: 18px 50px 18px 20px;
+      cursor: pointer;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      color: var(--sage-dark);
+      background: var(--sage-pale);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    .details-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .status-line {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .status-line:first-child { border-top: 0; }
+
+    .status-line strong { font-size: 12px; }
+
+    .status-line p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mock-message {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 6px 18px 18px 18px;
+      color: #23332e;
+      background: #e6f0e8;
+      box-shadow: 0 8px 20px rgba(55, 77, 66, .08);
+      font-size: 13px;
+    }
+
+    .mock-message strong { display: block; margin-bottom: 7px; }
+
+    .mock-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .mock-buttons span {
+      padding: 8px;
+      border-radius: 8px;
+      color: #315d4e;
+      background: rgba(255, 255, 255, .78);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .checksheet {
+      padding: 30px;
+      border: 2px solid var(--sage-dark);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .checksheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    .paper-checks {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .paper-checks li {
+      position: relative;
+      padding: 7px 0 7px 30px;
+      color: #4e5e57;
+      font-size: 13px;
+    }
+
+    .paper-checks li::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid var(--sage);
+      border-radius: 4px;
+    }
+
+    .footer {
+      margin-top: 70px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer strong { color: var(--ink); }
+
+    .no-match {
+      display: none;
+      margin-top: 52px;
+      padding: 32px;
+      border: 1px dashed var(--sage);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 1050px) {
+      :root { --sidebar: 244px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step:not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: 50%;
+        bottom: -14px;
+        transform: translateX(50%);
+      }
+      .choice-grid { grid-template-columns: 1fr; }
+      .command-strip { grid-template-columns: repeat(2, 1fr); }
+      .quick-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 800px) {
+      .layout { display: block; }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { margin-bottom: 13px; }
+      .nav-label, .nav, .sidebar-note { display: none; }
+      .search-wrap { margin: 0; }
+      .sidebar-actions { position: absolute; top: 19px; right: 18px; margin: 0; }
+      .sidebar-actions .button:first-child { display: none; }
+      .content-shell { padding: 22px 17px 60px; }
+      .hero { padding: 34px 24px; border-radius: 24px; }
+      .hero::after { width: 180px; height: 180px; right: -75px; bottom: -95px; }
+      .rule-grid, .card-grid, .notion-grid, .two-col, .checksheet-grid { grid-template-columns: 1fr; }
+      .rule { min-height: 0; }
+      .scenario-head { grid-template-columns: 46px 1fr; padding: 19px; }
+      .scenario-head .tag { grid-column: 2; justify-self: start; }
+      .scenario-icon { width: 44px; height: 44px; }
+      .field-list { grid-template-columns: 1fr; }
+      .day-row, .status-line { grid-template-columns: 1fr; gap: 4px; }
+      .guide-section { margin-top: 58px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand small { display: none; }
+      .search-wrap { margin-top: 13px; }
+      .sidebar-actions { top: 20px; }
+      .command-strip { grid-template-columns: 1fr; }
+      .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-access-head { align-items: start; flex-direction: column; }
+      .release-notes-head, .release-entry-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .hero-meta { align-items: flex-start; flex-direction: column; }
+      .scenario-body, .lead-card, .plain-card, .notion-card { padding: 19px; }
+      .mock-buttons { grid-template-columns: 1fr; }
+      .checksheet { padding: 22px; }
+      th, td { min-width: 145px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; font-size: 10.5pt; }
+      .layout { display: block; }
+      .sidebar, .search-summary, .no-match, .sidebar-actions { display: none !important; }
+      .content-shell { padding: 0; }
+      main { width: 100%; }
+      .hero, .scenario, .lead-card, .plain-card, .notion-card, details, .checksheet {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .hero { padding: 18mm 12mm; }
+      .hero::after { display: none; }
+      h1 { font-size: 34pt; }
+      h2 { font-size: 24pt; }
+      .guide-section { margin-top: 12mm; }
+      details > .details-body { display: block !important; }
+      details:not([open]) > .details-body { display: block; }
+      summary::after { display: none; }
+      .flow { grid-template-columns: repeat(5, 1fr); }
+      .flow-step:not(:last-child)::after { content: "→"; top: 50%; right: -14px; bottom: auto; transform: translateY(-50%); }
+      .quick-access { break-inside: avoid; }
+      .quick-links { grid-template-columns: repeat(5, 1fr); }
+      .quick-link::after, .notion-link::after { display: none; }
+      .footer { margin-top: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Навигация по памятке">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PSY</div>
+        <div>
+          <strong>Рабочая памятка</strong>
+          <small>для психолога · версия 1.3</small>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="guide-search" class="search" type="search" placeholder="Найти сценарий…" aria-label="Поиск по памятке">
+        <button id="clear-search" class="clear-search" type="button" aria-label="Очистить поиск">×</button>
+      </div>
+
+      <div class="nav-label">Оглавление</div>
+      <nav class="nav" id="guide-nav">
+        <a href="#start"><span class="nav-number">01</span><span>Начать работу</span></a>
+        <a href="#system"><span class="nav-number">02</span><span>Как всё связано</span></a>
+        <a href="#booking"><span class="nav-number">03</span><span>Записи и решения</span></a>
+        <a href="#calendar"><span class="nav-number">04</span><span>Календарь и Zoom</span></a>
+        <a href="#notion"><span class="nav-number">05</span><span>Карта Notion</span></a>
+        <a href="#homework"><span class="nav-number">06</span><span>Домашние задания</span></a>
+        <a href="#notes"><span class="nav-number">07</span><span>Заметки и материалы</span></a>
+        <a href="#session"><span class="nav-number">08</span><span>День сессии и запись</span></a>
+        <a href="#copilot"><span class="nav-number">09</span><span>AI-разбор после сессии</span></a>
+        <a href="#reminders"><span class="nav-number">10</span><span>Все напоминания</span></a>
+        <a href="#problems"><span class="nav-number">11</span><span>Если что-то пошло не так</span></a>
+        <a href="#limits"><span class="nav-number">12</span><span>Что пока не работает</span></a>
+        <a href="#checklist"><span class="nav-number">13</span><span>Короткий чек-лист</span></a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <a class="button" href="#checklist">Чек-лист</a>
+        <button class="button" type="button" onclick="window.print()" aria-label="Распечатать памятку">Печать</button>
+      </div>
+          <p class="sidebar-note">Версия 1.3 · обновлено 26 июля 2026 года. Если интерфейс отличается, ориентируйся на фактически показанные кнопки и сообщи оператору.</p>
+    </aside>
+
+    <div class="content-shell">
+      <main id="content">
+        <header class="hero">
+          <div class="eyebrow">Пошаговый рабочий гид</div>
+          <h1>PSY Bot без технических подробностей</h1>
+          <p class="hero-lead">Что делать с каждой записью, где лежит информация о клиенте, как назначать домашнее задание и что проверять после сессии. Для повседневной работы достаточно Telegram, Notion и календаря.</p>
+          <div class="hero-meta">
+            <span class="pill"><b>Часовой пояс</b> Москва</span>
+            <span class="pill"><b>Сессия</b> 50 минут</span>
+            <span class="pill"><b>Окно записи</b> 14 дней</span>
+            <span class="pill"><b>Статус</b> пилот</span>
+            <span class="pill"><b>Версия</b> 1.3</span>
+            <span class="pill"><b>Обновлено</b> <time datetime="2026-07-26">26 июля 2026</time></span>
+          </div>
+        </header>
+
+        <div class="command-strip" aria-label="Команды Telegram">
+          <div class="command"><code>/admin</code><span>создать сессию, заявки и будущие встречи</span></div>
+          <div class="command"><code>/menu</code><span>вернуться в главное меню</span></div>
+          <div class="command"><code>/cancel</code><span>прервать текущее действие</span></div>
+          <div class="command"><code>/start</code><span>показать актуальный статус</span></div>
+        </div>
+
+        <aside class="quick-access" aria-labelledby="quick-access-title">
+          <div class="quick-access-head">
+            <div>
+              <strong id="quick-access-title">Микрошпаргалка · ключевые ссылки</strong>
+              <span>Открывай нужный рабочий раздел отсюда, не разыскивая его в интерфейсе.</span>
+            </div>
+            <small>Откроется в новой вкладке</small>
+          </div>
+          <div class="quick-links">
+            <a class="quick-link bot" href="https://t.me/psy_spacebot" target="_blank" rel="noopener noreferrer">Telegram-бот</a>
+            <a class="quick-link" href="https://www.notion.so/339b1700e627814d836ce33069150a88" target="_blank" rel="noopener noreferrer">Заявки</a>
+            <a class="quick-link" href="https://www.notion.so/339b1700e627813b9e67ecc26c021d85" target="_blank" rel="noopener noreferrer">Клиенты</a>
+            <a class="quick-link" href="https://www.notion.so/75ee6516b79f4d5daf784d26c1809d07" target="_blank" rel="noopener noreferrer">Сессии</a>
+            <a class="quick-link" href="https://www.notion.so/a17a1cbba8104e428c4f4352c024dce4" target="_blank" rel="noopener noreferrer">Заметки</a>
+            <a class="quick-link" href="https://www.notion.so/f9179b1fe2364fdba1ffb1f857c1a5c8" target="_blank" rel="noopener noreferrer">Домашка</a>
+            <a class="quick-link" href="https://www.notion.so/bc902bcc90784220b9dc5adf11e5f179" target="_blank" rel="noopener noreferrer">Материалы</a>
+            <a class="quick-link" href="https://www.notion.so/3a9b1700e62781fb8b5acfaf13f94edf" target="_blank" rel="noopener noreferrer">Jamie Notes</a>
+            <a class="quick-link" href="https://www.notion.so/339b1700e62781d9af56dd730c81865e" target="_blank" rel="noopener noreferrer">Расписание</a>
+            <a class="quick-link" href="https://www.notion.so/339b1700e627813b9e67ecc26c021d85" target="_blank" rel="noopener noreferrer" title="Выбери клиента и открой его дочерние страницы">Профиль и прогресс</a>
+          </div>
+        </aside>
+
+        <aside class="release-notes" aria-labelledby="release-notes-title">
+          <div class="release-notes-head">
+            <strong id="release-notes-title">Что изменилось</strong>
+            <span>Последнее изменение видно сразу, история раскрывается ниже</span>
+          </div>
+          <div class="release-entry">
+            <div class="release-entry-head">
+              <h3>Версия 1.3 · актуальная база Jamie Notes</h3>
+              <time datetime="2026-07-26">26 июля 2026</time>
+            </div>
+            <ul>
+              <li>Ссылка Jamie Notes переключена на базу production-аккаунта, куда Jamie складывает новые расшифровки.</li>
+            </ul>
+          </div>
+          <details class="release-history">
+            <summary>Предыдущие версии</summary>
+            <div class="details-body">
+              <div class="history-item">
+                <strong>Версия 1.2 · 26 июля 2026</strong>
+                <ul>
+                  <li>В AI-review показан полный «Итоговый профиль»: его можно исправить прямо в Notion, и при подтверждении применится именно проверенный текст.</li>
+                  <li>Добавлен сценарий самостоятельного создания сессии психологом по точному Telegram-нику.</li>
+                  <li>Памятка получила версию, дату и автоматическую публикацию по постоянной ссылке.</li>
+                </ul>
+              </div>
+              <div class="history-item">
+                <strong>Версия 1.1 · 26 июля 2026</strong>
+                <ul><li>Добавлены микрошпаргалка и прямые ссылки на рабочие разделы Notion и Telegram-бота.</li></ul>
+              </div>
+              <div class="history-item">
+                <strong>Версия 1.0 · 26 июля 2026</strong>
+                <ul><li>Первая полная памятка по записи, календарю, Notion, домашним заданиям, Jamie и AI-разбору.</li></ul>
+              </div>
+            </div>
+          </details>
+        </aside>
+
+        <div id="search-summary" class="search-summary" aria-live="polite"></div>
+        <div id="no-match" class="no-match">Ничего не найдено. Попробуй слова «домашка», «перенос», «саммари», «Jamie» или «ссылка».</div>
+
+        <section id="start" class="guide-section searchable-section">
+          <div class="section-kicker">01 · самое важное</div>
+          <h2>С чего начать и что помнить всегда</h2>
+          <p class="section-intro">У системы много автоматических шагов, но от тебя требуются всего три принципиальных решения. Они защищают расписание, клиента и терапевтические данные.</p>
+
+          <div class="rule-grid">
+            <article class="rule">
+              <div class="rule-number">01</div>
+              <strong>Записями управляй в боте</strong>
+              <p>Подтверждай, отклоняй и переноси через Telegram. Ручное изменение события в календаре может не отправить клиенту сообщение.</p>
+            </article>
+            <article class="rule">
+              <div class="rule-number">02</div>
+              <strong>Содержание храни в Notion</strong>
+              <p>Запрос, заметки, домашка, саммари и прогресс живут в Notion. Не добавляй чувствительные детали в название или описание календарного события.</p>
+            </article>
+            <article class="rule">
+              <div class="rule-number">03</div>
+              <strong>До записи получи согласие</strong>
+              <p>Перед включением Jamie устно спроси согласие на запись и AI-обработку. Сам бот это согласие не спрашивает и не хранит.</p>
+            </article>
+          </div>
+
+          <div class="lead-card" style="margin-top:16px">
+            <h3>Твой обычный день</h3>
+            <div class="day-row">
+              <div class="day-time">Утром</div>
+              <div><strong>Открой <code>/admin</code></strong><p>Проверь «Ждут подтверждения» и ответь на заявки до времени, указанного в карточке. В 11:00 по Москве бот также присылает один дневной список, если есть необработанные заявки.</p></div>
+            </div>
+            <div class="day-row">
+              <div class="day-time">Перед сессией</div>
+              <div><strong>Проверь событие и ссылку</strong><p>Дата и Zoom-ссылка уже должны быть в календаре. Получи устное согласие и включи Jamie своим обычным способом: Zoom сам запись не запускает.</p></div>
+            </div>
+            <div class="day-row">
+              <div class="day-time">После сессии</div>
+              <div><strong>Дождись сообщения о черновике</strong><p>Открой Session в Notion, прочитай все четыре раздела, исправь текст и только затем используй доступное действие в Telegram.</p></div>
+            </div>
+            <div class="day-row">
+              <div class="day-time">По необходимости</div>
+              <div><strong>Работай с карточкой клиента</strong><p>В <code>Clients</code> смотри общую картину; домашку создавай в <code>Homework</code>; клиентские сообщения ищи в <code>Client Notes</code>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="system" class="guide-section searchable-section">
+          <div class="section-kicker">02 · общая схема</div>
+          <h2>Как всё связано</h2>
+          <p class="section-intro">Telegram принимает решения и сообщает о событиях. Календарь отвечает за время. Notion хранит рабочую историю. Jamie и AI подключаются только после завершённой записанной сессии.</p>
+
+          <div class="flow" aria-label="Путь от заявки до подтвержденного разбора">
+            <div class="flow-step"><b>1 · Telegram</b><span>Клиент выбирает время, а ты получаешь карточку заявки.</span></div>
+            <div class="flow-step"><b>2 · Календарь</b><span>Сразу появляется серый занятый hold до твоего решения.</span></div>
+            <div class="flow-step"><b>3 · Подтверждение</b><span>Создаются Zoom, Session и, для нового клиента, карточка Client.</span></div>
+            <div class="flow-step"><b>4 · Jamie</b><span>После записи расшифровка появляется в Jamie Notes.</span></div>
+            <div class="flow-step"><b>5 · Notion review</b><span>AI-черновик попадает в Session; после проверки обновляет прогресс и профиль.</span></div>
+          </div>
+
+          <div class="card-grid" style="margin-top:16px">
+            <article class="plain-card"><h4>Telegram — «что нужно решить»</h4><p>Новые заявки, переносы, список будущих сессий, уведомления о готовом AI-разборе и проблемах обработки.</p></article>
+            <article class="plain-card"><h4>Google Calendar — «когда встреча»</h4><p>Единый источник свободного времени и подтверждённых событий. Личные занятые события закрывают соответствующие слоты для клиентов.</p></article>
+            <article class="plain-card"><h4>Notion — «что мы знаем и делаем»</h4><p>Заявки, клиенты, сессии, заметки, домашка, материалы, саммари, профиль и прогресс терапии.</p></article>
+            <article class="plain-card"><h4>Jamie — «что было сказано»</h4><p>Исходная запись/страница встречи и расшифровка. Бот переносит в анализ текст расшифровки, но не медиафайл.</p></article>
+          </div>
+        </section>
+
+        <section id="booking" class="guide-section searchable-section">
+          <div class="section-kicker">03 · Telegram</div>
+          <h2>Все сценарии записи</h2>
+          <p class="section-intro">Каждый выбор клиента — новая заявка, повторная запись или перенос — требует твоего подтверждения. Пока ты решаешь, выбранное время уже защищено серым событием в календаре.</p>
+
+          <div class="lead-card">
+            <h3>Что проходит новый клиент до твоего уведомления</h3>
+            <div class="flow" aria-label="Путь заявки нового клиента">
+              <div class="flow-step"><b>Имя</b><span>Удобное обращение, до 120 символов.</span></div>
+              <div class="flow-step"><b>18+</b><span>Без подтверждения совершеннолетия запись не продолжается.</span></div>
+              <div class="flow-step"><b>Запрос</b><span>Один необязательный свободный текст без отдельной анкеты по темам.</span></div>
+              <div class="flow-step"><b>Email</b><span>Необязателен; нужен только для календарного приглашения.</span></div>
+              <div class="flow-step"><b>Время</b><span>После выбора создаётся hold и приходит карточка тебе.</span></div>
+            </div>
+            <div class="callout info"><div class="callout-symbol">i</div><div><strong>Чего в анкете нет</strong><p>Бот не задаёт отдельный вопрос об ожиданиях от первой встречи и не собирает согласие на запись/AI. Согласие ты получаешь устно перед фактической записью сессии.</p></div></div>
+          </div>
+
+          <div class="callout info"><div class="callout-symbol">1</div><div><strong>У клиента может быть только одна активная запись или заявка</strong><p>Пока заявка ждёт ответа или сессия подтверждена, новую запись бот не создаст. После окончания сессии её статус автоматически станет Completed, и клиент сможет записаться снова.</p></div></div>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">ADD</div>
+              <div><h3>Ты сама создаёшь сессию</h3><p><code>/admin → Создать сессию</code></p></div>
+              <span class="tag">сразу подтверждена</span>
+            </header>
+            <div class="scenario-body">
+              <ol class="step-list">
+                <li><strong>Введи точный <code>@username</code>.</strong><p>Человек должен хотя бы один раз открыть Telegram-бота и нажать <code>/start</code>. По имени без ника бот не ищет.</p></li>
+                <li><strong>Сверь найденный контакт.</strong><p>Проверь отображаемое имя и Telegram-ник, затем нажми «Да, выбрать время».</p></li>
+                <li><strong>Выбери свободный будущий слот.</strong><p>Для твоего создания не действует обычный минимальный срок 12/24 часа, но рабочие часы, занятость календаря и пересечения с другими сессиями всё равно проверяются.</p></li>
+                <li><strong>Дождись «Сессия создана».</strong><p>Запись подтверждается сразу: создаются Client при необходимости, Session, Zoom-встреча и событие в календаре; клиент получает дату и ссылку в Telegram.</p></li>
+              </ol>
+              <div class="callout info"><div class="callout-symbol">i</div><div><strong>Отдельная анкета не создаётся</strong><p>Если это новый для CRM контакт, бот создаст карточку Client напрямую — без Lead и первичной заявки. Если у человека уже есть активная заявка или сессия, сначала закрой или перенеси её.</p></div></div>
+            </div>
+          </article>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">NEW</div>
+              <div><h3>Новый клиент</h3><p>Сообщение «Новая заявка» с именем, запросом и желаемым временем</p></div>
+              <span class="tag manual">нужно решение</span>
+            </header>
+            <div class="scenario-body">
+              <ol class="step-list">
+                <li><strong>Прочитай запрос и время.</strong><p>Полная заявка уже сохранена в базе <code>Leads</code>. В календаре в это время стоит серое приватное событие.</p></li>
+                <li><strong>Ответь до срока из карточки.</strong><p>Hold действует не дольше 24 часов и иногда заканчивается раньше — за час до начала сессии. В списке <code>/admin → Ждут подтверждения</code> показано точное оставшееся время.</p></li>
+                <li><strong>Выбери одно из трёх действий.</strong><p>После выбора бот сам обновит календарь, Notion и сообщение клиенту.</p></li>
+              </ol>
+              <div class="choice-grid">
+                <div class="choice"><strong>Подтвердить</strong><p>Создаётся отдельная Zoom-встреча, серый hold становится зелёной сессией, клиент получает дату и ссылку. Lead становится Client, создаётся Session.</p></div>
+                <div class="choice"><strong>Отклонить</strong><p>Выбери «другой профиль», «нет возможности принять» или «без причины». Событие удалится, слот освободится, клиент получит нейтральный текст.</p></div>
+                <div class="choice"><strong>Предложить другое время</strong><p>Текущий hold удалится. Клиент получит кнопку повторного выбора, а данные заявки сохранятся.</p></div>
+              </div>
+              <div class="callout info"><div class="callout-symbol">i</div><div><strong>Email клиента необязателен</strong><p>Если клиент оставил email, после подтверждения Google отправит календарное приглашение. Если пропустил — дата и Zoom-ссылка всё равно придут ему в Telegram.</p></div></div>
+            </div>
+          </article>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">REP</div>
+              <div><h3>Повторная запись</h3><p>Сообщение «Повторная запись» с клиентом и временем</p></div>
+              <span class="tag manual">нужно решение</span>
+            </header>
+            <div class="scenario-body">
+              <p>Логика та же: <strong>Подтвердить</strong>, <strong>Отклонить</strong> или <strong>Предложить другое время</strong>. При отклонении бот не спрашивает специальную причину и сообщает клиенту, что время не подтвердилось.</p>
+              <ul class="check-list">
+                <li>После подтверждения создаётся новая строка в <code>Sessions</code>.</li>
+                <li>Событие становится тёмно-зелёным (эвкалипт), появляется Zoom-ссылка.</li>
+                <li>В карточке Client обновляются <code>Next Session</code> и <code>Session Status</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">↔</div>
+              <div><h3>Клиент просит перенос</h3><p>Сообщение «Перенос сессии» с новым желаемым временем</p></div>
+              <span class="tag manual">нужно решение</span>
+            </header>
+            <div class="scenario-body">
+              <p><strong>Старая подтверждённая сессия остаётся на месте</strong>, пока ты не одобришь новую. Одновременно календарь держит новый серый слот.</p>
+              <div class="two-col" style="margin-top:16px">
+                <div class="plain-card"><h4>Если подтверждаешь</h4><p>Старая встреча и её Zoom удаляются, новый hold становится подтверждённой сессией, клиент получает новые данные.</p></div>
+                <div class="plain-card"><h4>Если отклоняешь</h4><p>Новый hold удаляется, а исходная сессия остаётся без изменений. Клиент видит обе даты и может выбрать ещё раз.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">YOU</div>
+              <div><h3>Ты сама переносишь сессию</h3><p><code>/admin → Предстоящие → нужный клиент → Перенести</code></p></div>
+              <span class="tag">сразу</span>
+            </header>
+            <div class="scenario-body">
+              <ol class="step-list">
+                <li><strong>Открой список предстоящих.</strong><p>Выбери карточку клиента и нажми «Перенести».</p></li>
+                <li><strong>Выбери новый свободный слот.</strong><p>Бот перепроверит все занятые календари перед сохранением.</p></li>
+                <li><strong>Дождись сообщения «Готово».</strong><p>Время меняется в Google Calendar, Zoom и Notion; клиент получает новое время в Telegram.</p></li>
+              </ol>
+              <div class="callout ok"><div class="callout-symbol">✓</div><div><strong>Твоё действие уже считается подтверждением</strong><p>Дополнительного согласования в боте не будет. Ссылка Zoom остаётся той же, меняется время встречи.</p></div></div>
+            </div>
+          </article>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">×</div>
+              <div><h3>Клиент отменяет сессию</h3><p>Поведение зависит от того, сколько осталось до начала</p></div>
+              <span class="tag limit">есть ограничение</span>
+            </header>
+            <div class="scenario-body">
+              <div class="two-col">
+                <div class="plain-card"><h4>24 часа или больше</h4><p>Клиент подтверждает отмену сам. Календарное событие и Zoom удаляются, Session получает статус Cancelled. Отдельного сообщения тебе бот сейчас не присылает — изменение видно в календаре.</p></div>
+                <div class="plain-card"><h4>Меньше 24 часов</h4><p>Бот не оформляет позднюю отмену: встреча остаётся в расписании. Договориться с клиентом и решить вопрос оплаты нужно вручную вне этого сценария.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <details>
+            <summary>Если заявка истекла без ответа</summary>
+            <div class="details-body">
+              <p>Серое событие автоматически удаляется, слот освобождается, а клиент получает сообщение с кнопкой выбрать время заново. В <code>Leads</code> статус становится <code>Expired</code>. Подтвердить старую карточку уже нельзя — открой актуальный список через <code>/admin</code>.</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="calendar" class="guide-section searchable-section">
+          <div class="section-kicker">04 · расписание</div>
+          <h2>Что происходит в календаре и Zoom</h2>
+          <p class="section-intro">Календарь не хранит терапевтические детали. Он показывает только занятость, имя/Telegram-ник клиента, время и ссылку на встречу.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Как выглядит</th><th>Что означает</th><th>Что внутри</th><th>Что делать</th></tr></thead>
+              <tbody>
+                <tr><td>Серое событие</td><td>Заявка ждёт твоего решения</td><td>Приватный busy hold без Zoom</td><td>Ответить через Telegram до указанного срока</td></tr>
+                <tr><td>Светло-зелёное</td><td>Первая сессия подтверждена</td><td>Дата, 50 минут, Zoom-ссылка</td><td>Открыть ссылку в назначенное время</td></tr>
+                <tr><td>Тёмно-зелёное</td><td>Повторная сессия подтверждена</td><td>Дата, 50 минут, Zoom-ссылка</td><td>Открыть ссылку в назначенное время</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="field-list">
+            <div class="field-row"><strong>Свободные часы</strong><p>Каждый день; старт с 12:00 до 20:30 по Москве, шаг 30 минут.</p></div>
+            <div class="field-row"><strong>Длительность</strong><p>50 минут. Поэтому соседние слоты могут перекрываться и автоматически скрываются как занятые.</p></div>
+            <div class="field-row"><strong>Минимальный срок</strong><p>Новый клиент — не раньше чем через 24 часа; текущий клиент — не раньше чем через 12 часов.</p></div>
+            <div class="field-row"><strong>Горизонт</strong><p>Клиент видит свободное время примерно на 14 дней вперёд, по 10 вариантов за раз.</p></div>
+          </div>
+
+          <div class="callout danger"><div class="callout-symbol">!</div><div><strong>Не переноси и не удаляй bot-событие вручную в Google Calendar</strong><p>Система заметит изменение и синхронизирует Zoom/Notion, но клиент не получит Telegram-уведомление о ручном переносе или удалении. Для корректной коммуникации используй <code>/admin</code>.</p></div></div>
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Чтобы закрыть личное время, достаточно обычного busy-события</strong><p>Бот проверяет основной календарь и календарь записей. Любое занятое событие скрывает пересекающиеся слоты от клиентов. Чувствительные данные в такой блок добавлять не нужно.</p></div></div>
+
+          <div class="two-col" style="margin-top:18px">
+            <article class="plain-card"><h4>Что настраивается в Zoom автоматически</h4><ul class="check-list"><li>Отдельная встреча для каждой подтверждённой записи</li><li>Waiting room включён</li><li>Вход до организатора выключен</li><li>Микрофон при входе выключен</li></ul></article>
+            <article class="plain-card"><h4>Чего Zoom не делает</h4><ul class="compact-list"><li>Не создаёт ссылку до подтверждения</li><li>Не запускает автоматическую запись</li><li>Не переносит расшифровку в Notion</li><li>Не заменяет Jamie</li></ul></article>
+          </div>
+        </section>
+
+        <section id="notion" class="guide-section searchable-section">
+          <div class="section-kicker">05 · главное хранилище</div>
+          <h2>Карта Notion: где что лежит</h2>
+          <p class="section-intro">Карточка <code>Clients</code> — главный вход в работу с конкретным человеком. От неё через связи доступны сессии, клиентские заметки и домашние задания.</p>
+
+          <div class="notion-grid">
+            <article class="notion-card"><span class="db-name">Leads</span><h3>Заявки</h3><p>Каждый новый человек появляется здесь до первого подтверждения.</p><ul class="compact-list"><li>Имя, Telegram, email</li><li>Первичный текст запроса</li><li>Выбранный слот и срок hold</li><li>Approved / Rejected / Needs reschedule / Expired</li></ul></article>
+            <article class="notion-card"><span class="db-name">Clients</span><h3>Клиенты</h3><p>Главная внутренняя карточка после первой одобренной записи.</p><ul class="compact-list"><li>Следующая сессия и статус</li><li>Связи со всеми сессиями, заметками и домашками</li><li>Первичная заявка</li><li>Фокус и рабочие заметки</li></ul></article>
+            <article class="notion-card"><span class="db-name">Sessions</span><h3>Сессии</h3><p>Одна страница на каждую подтверждённую встречу.</p><ul class="compact-list"><li>Дата, тип, статус, Zoom</li><li>Связь с Client</li><li>Статус AI-обработки</li><li>Черновик и итоговое саммари</li></ul></article>
+            <article class="notion-card"><span class="db-name">Client Notes</span><h3>Заметки клиента</h3><p>Текст, который клиент прислал через «Добавить заметку».</p><ul class="compact-list"><li>Связан с клиентом</li><li>Привязан к активной записи</li><li>Попадает в AI-контекст этой сессии</li><li>Reviewed можно использовать для себя</li></ul></article>
+            <article class="notion-card"><span class="db-name">Homework</span><h3>Домашние задания</h3><p>Здесь ты создаёшь задания и видишь отметку клиента.</p><ul class="compact-list"><li>Название и полный текст</li><li>Конкретный Client</li><li>Assigned / Done / Partially done / Not done</li><li>Дата назначения и необязательный срок</li></ul></article>
+            <article class="notion-card"><span class="db-name">Materials</span><h3>Общие материалы</h3><p>Опубликованные ссылки, которые видят все клиенты в разделе «Материалы».</p><ul class="compact-list"><li>Название и описание</li><li>URL и категория</li><li>Публикация через Published</li><li>Нет привязки к отдельному клиенту</li></ul></article>
+            <article class="notion-card"><span class="db-name">Jamie Notes</span><h3>Исходные записи</h3><p>Страница встречи от Jamie и вложенная расшифровка.</p><ul class="compact-list"><li>Date и Attendees</li><li>Link на исходник, если есть</li><li>Дочерняя Transcript / Расшифровка</li><li>Источник для AI, не место финального саммари</li></ul></article>
+            <article class="notion-card"><span class="db-name">Psychologist Profile</span><h3>Системное расписание</h3><p>Технические поля доступности читаются при запуске бота.</p><ul class="compact-list"><li>Рабочие дни и часы</li><li>Длина/шаг сессии</li><li>Окна записи и напоминания</li><li>Не меняй без согласования с оператором</li></ul></article>
+          </div>
+
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Публичные тексты бота не редактируются через Notion</strong><p>«Обо мне», темы работы, метод, стоимость и правила загружаются из проверенного каталога при запуске. Если публичная информация устарела, передай точную правку оператору: изменение поля в Psychologist Profile само по себе текст клиентам не обновит.</p></div></div>
+
+          <div class="lead-card" style="margin-top:18px">
+            <h3>Что находится внутри карточки Client</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Место</th><th>Для чего</th><th>Попадает в AI?</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Фокус работы</code></td><td>Твоя короткая рабочая формулировка текущего фокуса.</td><td>Нет, это человеческая рабочая область.</td></tr>
+                  <tr><td><code>Рабочие заметки</code></td><td>Свободные внутренние заметки психолога.</td><td>Нет, AI их сейчас не читает.</td></tr>
+                  <tr><td><code>Профиль терапии</code></td><td>Подтверждённые долгосрочные наблюдения и устойчивый контекст.</td><td>Да, читается перед следующим разбором.</td></tr>
+                  <tr><td><code>Прогресс терапии</code></td><td>Хронология подтверждённых изменений от сессии к сессии.</td><td>Да, читается перед следующим разбором.</td></tr>
+                  <tr><td>Relations / rollups</td><td>Все сессии, все заметки, все домашки и сводка последней домашки.</td><td>Часть данных берётся через связанные базы.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout info"><div class="callout-symbol">i</div><div><strong>Профиль и прогресс могут появиться не сразу</strong><p>Дочерние страницы <code>Профиль терапии</code> и <code>Прогресс терапии</code> создаются автоматически, когда система впервые готовит AI-разбор клиента.</p></div></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ищешь</th><th>Открой</th><th>Точное место</th></tr></thead>
+              <tbody>
+                <tr><td>Первичный запрос</td><td>Clients</td><td>Карточка клиента → связь «Заявка» / поле «Первичный запрос»</td></tr>
+                <tr><td>Следующую встречу</td><td>Clients или Sessions</td><td>Client → Next Session; либо связанная Session</td></tr>
+                <tr><td>Zoom-ссылку</td><td>Sessions или Calendar</td><td>Session → Join URL; календарное событие → location</td></tr>
+                <tr><td>Сообщение клиента к сессии</td><td>Client Notes</td><td>Строка, связанная с Client и Booking ID</td></tr>
+                <tr><td>Текущее домашнее задание</td><td>Homework</td><td>Последняя строка клиента со статусом не Done</td></tr>
+                <tr><td>Исходную расшифровку</td><td>Jamie Notes</td><td>Страница встречи → вложенная Transcript / Расшифровка</td></tr>
+                <tr><td>Черновик или итог сессии</td><td>Sessions</td><td>Тело конкретной Session → «Саммари сессии»</td></tr>
+                <tr><td>Долгосрочный профиль</td><td>Clients</td><td>Карточка → дочерняя страница «Профиль терапии»</td></tr>
+                <tr><td>Историю прогресса</td><td>Clients</td><td>Карточка → дочерняя страница «Прогресс терапии»</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="homework" class="guide-section searchable-section">
+          <div class="section-kicker">06 · Notion → Telegram</div>
+          <h2>Как назначить домашнее задание</h2>
+          <p class="section-intro">Домашка создаётся только в базе <code>Homework</code>. Бот проверяет новые активные задания примерно раз в пять минут и отправляет клиенту название, инструкцию и кнопки статуса.</p>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">HW</div>
+              <div><h3>Новая домашка: пошагово</h3><p>Заполни одну строку в базе Homework</p></div>
+              <span class="tag manual">ты создаёшь</span>
+            </header>
+            <div class="scenario-body">
+              <div class="field-list">
+                <div class="field-row"><strong><code>Name</code> · обязательно</strong><p>Короткое понятное название для клиента. Например: «Дневник автоматических мыслей».</p></div>
+                <div class="field-row"><strong><code>Client</code> · обязательно</strong><p>Выбери ровно того клиента, которому предназначено задание.</p></div>
+                <div class="field-row"><strong><code>Text</code> · обязательно</strong><p>Полная инструкция: что делать, как часто, что записывать, когда остановиться.</p></div>
+                <div class="field-row"><strong><code>Status</code> · обязательно</strong><p>Поставь <code>Assigned</code>. Клиент потом сам выберет Done / Partially done / Not done.</p></div>
+                <div class="field-row"><strong><code>Assigned At</code> · обязательно</strong><p>Дата назначения. По ней система выбирает самое новое активное задание.</p></div>
+                <div class="field-row"><strong><code>Due At</code> · необязательно</strong><p>Срок для твоей организации. Сейчас он не показывается клиенту и не запускает отдельное напоминание.</p></div>
+              </div>
+              <div class="mock-message" aria-label="Пример сообщения клиенту">
+                <strong>Новое домашнее задание</strong>
+                Дневник автоматических мыслей<br>
+                В течение недели запиши три ситуации: событие, мысль, эмоцию и альтернативный взгляд.
+                <div class="mock-buttons"><span>Выполнено</span><span>Частично</span><span>Пока не выполнено</span></div>
+              </div>
+              <div class="callout ok"><div class="callout-symbol">✓</div><div><strong>Что произойдёт автоматически</strong><p>Клиент получит задание обычно в течение пяти минут. Оно появится в его разделе «Домашнее задание» и в связях карточки Client. Выбранный клиентом статус запишется обратно в Notion.</p></div></div>
+            </div>
+          </article>
+
+          <div class="callout danger"><div class="callout-symbol">!</div><div><strong>Дедлайн не является напоминанием</strong><p><code>Due At</code> сейчас служит только внутренним полем. Чтобы клиент точно увидел срок, напиши его словами внутри <code>Text</code>. Отдельного сообщения «сегодня дедлайн» бот не отправляет.</p></div></div>
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Старайся держать одно активное задание на клиента</strong><p>Все новые незавершённые строки могут быть отправлены, но в разделе клиента и в напоминании за 24 часа показывается только самое новое по <code>Assigned At</code>. Перед новой домашкой реши судьбу предыдущей.</p></div></div>
+
+          <details>
+            <summary>Что будет, если исправить уже отправленный текст</summary>
+            <div class="details-body">
+              <p>Если изменить <code>Name</code> или <code>Text</code>, бот воспримет содержимое как новую версию и отправит сообщение ещё раз. Это полезно для важной правки, но может выглядеть как дубль. Изменение только срока или статуса повторную отправку не запускает.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Когда домашка перестаёт быть активной</summary>
+            <div class="details-body">
+              <p>Только статус <code>Done</code> исключает её из активных. <code>Partially done</code> и <code>Not done</code> остаются активными и могут снова появиться в напоминании перед сессией.</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="notes" class="guide-section searchable-section">
+          <div class="section-kicker">07 · контекст работы</div>
+          <h2>Заметки клиента, твои заметки и материалы</h2>
+          <p class="section-intro">Эти три типа содержания выглядят похоже, но имеют разную аудиторию и по-разному участвуют в AI-разборе.</p>
+
+          <div class="card-grid">
+            <article class="plain-card">
+              <h3>Заметка клиента</h3>
+              <p>Клиент нажимает «Добавить заметку» и присылает текст к следующей сессии. Он сохраняется в <code>Client Notes</code>, связывается с Client и текущим Booking ID.</p>
+              <ul class="check-list"><li>До 2000 символов</li><li>Только текст; голосовые не принимаются</li><li>Попадает в AI-контекст именно этой сессии</li><li>Ищи через Client → «Все заметки»</li></ul>
+            </article>
+            <article class="plain-card">
+              <h3>Твоя рабочая заметка</h3>
+              <p>Пиши её прямо в теле Client, в разделе <code>Рабочие заметки</code>. Это внутреннее пространство психолога.</p>
+              <ul class="compact-list"><li>Клиент его не видит</li><li>Бот его не отправляет</li><li>AI сейчас его не читает</li><li>Для долгосрочного AI-контекста используй «Профиль терапии»</li></ul>
+            </article>
+          </div>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">MAT</div>
+              <div><h3>Материалы</h3><p>Общая библиотека, доступная клиентам по кнопке «Материалы»</p></div>
+              <span class="tag limit">видят все</span>
+            </header>
+            <div class="scenario-body">
+              <p>Создай строку в <code>Materials</code>: <code>Name</code>, при желании <code>Description</code>, <code>URL</code> и <code>Category</code>. Поставь <code>Published = true</code>.</p>
+              <ul class="compact-list"><li>Бот не отправляет новый материал сам — клиент увидит его, когда откроет раздел.</li><li>Все опубликованные материалы видны всем клиентам.</li><li>Привязки материала к конкретному Client сейчас нет.</li><li>Если ссылка предназначена одному человеку, не публикуй её в общей базе.</li></ul>
+            </div>
+          </article>
+        </section>
+
+        <section id="session" class="guide-section searchable-section">
+          <div class="section-kicker">08 · встреча</div>
+          <h2>День сессии: от ссылки до расшифровки</h2>
+          <p class="section-intro">Zoom и Jamie — разные части процесса. Zoom даёт встречу, а Jamie создаёт исходник для расшифровки. Автоматической Zoom-записи нет.</p>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">50′</div>
+              <div><h3>Перед началом</h3><p>Короткая последовательность, которую важно не менять местами</p></div>
+              <span class="tag manual">твоя зона</span>
+            </header>
+            <div class="scenario-body">
+              <ol class="step-list">
+                <li><strong>Открой событие календаря.</strong><p>Проверь клиента, время и Zoom-ссылку. Если ссылки нет, не рассчитывай на автоматическое восстановление — сразу свяжись с оператором или клиентом вручную.</p></li>
+                <li><strong>Начни встречу и проговори согласие.</strong><p>До записи устно получи согласие на запись и AI-обработку. Бот не показывает отдельный экран согласия.</p></li>
+                <li><strong>Только после согласия включи Jamie.</strong><p>Используй свой обычный способ записи в Jamie. Если клиент не согласен, не запускай запись; сессию можно провести без AI-разбора.</p></li>
+                <li><strong>После встречи дождись синхронизации Jamie.</strong><p>В <code>Jamie Notes</code> должна появиться страница с правильной датой и вложенной расшифровкой.</p></li>
+              </ol>
+            </div>
+          </article>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Артефакт</th><th>Где хранится</th><th>Что с ним происходит</th></tr></thead>
+              <tbody>
+                <tr><td>Исходная запись / заметка Jamie</td><td><code>Jamie Notes</code></td><td>Остаётся у Jamie; поле Link может вести на оригинал.</td></tr>
+                <tr><td>Расшифровка</td><td>Jamie Notes → Transcript</td><td>Бот читает текст, говорящих и таймкоды.</td></tr>
+                <tr><td>Защищённая нормализованная копия</td><td>Сервер, не Notion</td><td>Технический промежуточный файл; психолог с ним не работает.</td></tr>
+                <tr><td>AI-черновик</td><td>Конкретная страница в <code>Sessions</code></td><td>Открывается по кнопке из Telegram.</td></tr>
+                <tr><td>Итоговое саммари</td><td>Та же Session</td><td>После подтверждения остаётся частью истории сессии.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Обычно система проверяет Jamie раз в пять минут</strong><p>Если расшифровка ещё синхронизируется, система ждёт. Примерно через два часа без готового результата появится Telegram-уведомление о проблеме.</p></div></div>
+        </section>
+
+        <section id="copilot" class="guide-section searchable-section">
+          <div class="section-kicker">09 · Therapy Copilot</div>
+          <h2>Как проверить AI-разбор</h2>
+          <p class="section-intro">AI никогда не применяет терапевтические выводы сам. Сначала черновик попадает на страницу Session, а затем ты проверяешь его и выбираешь в Telegram: подтвердить, создать заново или отклонить.</p>
+
+          <div class="flow" aria-label="Этапы AI разбора">
+            <div class="flow-step"><b>Awaiting transcript</b><span>Сессия завершилась, система ждёт Jamie.</span></div>
+            <div class="flow-step"><b>Pending / Processing</b><span>Расшифровка связана, идёт генерация.</span></div>
+            <div class="flow-step"><b>Review</b><span>Черновик готов и ждёт твоего чтения.</span></div>
+            <div class="flow-step"><b>Твоё решение</b><span>Подтвердить, создать заново или отклонить.</span></div>
+            <div class="flow-step"><b>Approved / Rejected</b><span>История зафиксирована; профиль меняется только при approve.</span></div>
+          </div>
+
+          <article class="scenario">
+            <header class="scenario-head">
+              <div class="scenario-icon">AI</div>
+              <div><h3>Пришло «Черновик разбора готов»</h3><p>Сначала нажми «Открыть в Notion»</p></div>
+              <span class="tag manual">проверить всё</span>
+            </header>
+            <div class="scenario-body">
+              <div class="status-line"><strong>Саммари сессии</strong><p>Подробный внутренний итог конкретной встречи. Исправь фактические ошибки, формулировки и лишние интерпретации.</p></div>
+              <div class="status-line"><strong>Запись в прогресс</strong><p>Короткая запись для общей хронологии. Именно отредактированный текст будет добавлен в «Прогресс терапии» после подтверждения.</p></div>
+              <div class="status-line"><strong>Итоговый профиль</strong><p>Полный вариант долгосрочного профиля клиента после этой сессии. Исправь его прямо здесь: при подтверждении именно этот проверенный текст целиком станет страницей «Профиль терапии».</p></div>
+              <div class="status-line"><strong>Флаги качества</strong><p>Сомнения модели, проблемы расшифровки или недостаток данных. Не пропускай этот блок даже при хорошем саммари.</p></div>
+
+              <div class="callout danger"><div class="callout-symbol">!</div><div><strong>Не редактируй названия четырёх разделов</strong><p>Система ищет точные заголовки «Саммари сессии», «Запись в прогресс», «Итоговый профиль» и «Флаги качества». Менять можно содержимое под ними; первые три раздела должны оставаться непустыми.</p></div></div>
+              <div class="callout ok"><div class="callout-symbol">✓</div><div><strong>Правки в Notion — это финальная версия</strong><p>При «Подтвердить» новый вызов AI не происходит. Бот заново читает саммари, прогресс и полный профиль из Notion, сохраняет подтверждённый снимок и применяет именно их.</p></div></div>
+            </div>
+          </article>
+
+          <div class="card-grid" style="margin-top:16px">
+            <article class="plain-card"><h4>Подтвердить</h4><p>Отредактированное саммари остаётся в Session, запись добавляется в «Прогресс терапии», полный проверенный текст заменяет «Профиль терапии», а заголовок становится «AI-копилот · одобрено».</p></article>
+            <article class="plain-card"><h4>Создать заново</h4><p>Запускается новая генерация. Техническая предыдущая версия сохраняется в истории сервера, но на странице Notion её заменит новая.</p></article>
+            <article class="plain-card"><h4>Отклонить</h4><p>Session получает Analysis Status = Rejected. Профиль и прогресс не меняются; черновик остаётся на странице как непринятый материал.</p></article>
+            <article class="plain-card"><h4>Подтверждение заблокировано</h4><p>Если профиль изменился после генерации, нажми «Создать заново». Если бот сообщает о пустом или отсутствующем разделе, восстанови все три обязательных блока в Notion и повтори подтверждение.</p></article>
+          </div>
+
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Что AI получает в контекст</strong><p>Текущие «Профиль терапии» и «Прогресс терапии», ровно до двух последних одобренных саммари, заметки клиента для этой записи и текущую расшифровку. Раздел «Рабочие заметки» из Client в контекст не входит. Отдельный второй AI-шаг собирает из текущего профиля и предложенных изменений один полный вариант для проверки.</p></div></div>
+          <div class="callout danger"><div class="callout-symbol">!</div><div><strong>Клиент не получает AI-саммари</strong><p>Даже после подтверждения итог остаётся внутренним в Notion. Автоматическая отправка резюме клиенту пока не реализована.</p></div></div>
+
+          <details>
+            <summary>Если пропустила Telegram-сообщение о готовом разборе</summary>
+            <div class="details-body">
+              <p>Открой <code>Sessions</code> и отфильтруй <code>Analysis Status = Review</code>. Готового представления «AI Review» может не быть — его наличие в текущем Notion ещё не подтверждено. Действия approve/regenerate/reject доступны из исходного Telegram-сообщения; если оно потеряно, обратись к оператору.</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="reminders" class="guide-section searchable-section">
+          <div class="section-kicker">10 · автоматические сообщения</div>
+          <h2>Кому, что и когда напоминается</h2>
+          <p class="section-intro">Не все даты в Notion запускают сообщение. Ниже — полный список реально работающих автоматических напоминаний.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Когда</th><th>Кому</th><th>Что приходит</th><th>От тебя требуется</th></tr></thead>
+              <tbody>
+                <tr><td>Сразу после заявки</td><td>Психологу</td><td>Карточка с тремя решениями</td><td>Ответить до deadline</td></tr>
+                <tr><td>Каждый день после 11:00 МСК</td><td>Психологу</td><td>Один список необработанных заявок, если они есть</td><td>Открыть нужную заявку</td></tr>
+                <tr><td>До ~5 минут после домашки</td><td>Клиенту</td><td>Название, инструкция, кнопки статуса</td><td>Убедиться, что Text заполнен</td></tr>
+                <tr><td>За 24 часа до сессии</td><td>Клиенту</td><td>Дата/время и самое новое активное домашнее задание</td><td>Ничего</td></tr>
+                <tr><td>За 15 минут до сессии</td><td>Клиенту</td><td>Дата/время и Zoom-ссылка</td><td>Ничего, если ссылка на месте</td></tr>
+                <tr><td>После готовности AI</td><td>Психологу</td><td>Ссылка на Session и доступные действия</td><td>Прочитать разбор в Notion</td></tr>
+                <tr><td>При проблеме AI</td><td>Психологу</td><td>Понятная причина, исходник и «Повторить проверку»</td><td>Сначала устранить причину</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout info"><div class="callout-symbol">i</div><div><strong>Бот не напоминает психологу о каждой сессии</strong><p>Напоминания за 24 часа и 15 минут отправляются клиенту. Для собственных уведомлений используй настройки Google Calendar.</p></div></div>
+        </section>
+
+        <section id="problems" class="guide-section searchable-section">
+          <div class="section-kicker">11 · исключения</div>
+          <h2>Если что-то пошло не так</h2>
+          <p class="section-intro">Сначала не повторяй действие вслепую. Проверь актуальный статус и только затем решай, можно ли продолжать самостоятельно.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Что видишь</th><th>Что это значит</th><th>Что делать</th></tr></thead>
+              <tbody>
+                <tr><td>«Эта кнопка уже не работает»</td><td>Карточка устарела или действие уже выполнено.</td><td>Открой <code>/admin</code> или <code>/menu</code> и используй актуальную карточку.</td></tr>
+                <tr><td>«Время этого действия истекло»</td><td>Hold/AI-действие больше не находится в допустимом статусе.</td><td>Не повторяй старую кнопку; проверь текущий статус в боте и Notion.</td></tr>
+                <tr><td>«Что-то не сработало»</td><td>Общая техническая ошибка.</td><td>Повтори один раз через свежий экран. Если ошибка снова появилась — отправь оператору время и скрин без терапевтического текста.</td></tr>
+                <tr><td>Нет Zoom-ссылки после подтверждения</td><td>Восстановление ссылки через бот пока не работает.</td><td>Не жди автоматического alert. Проверь Session/Calendar и срочно свяжись с оператором; клиенту передай безопасным способом.</td></tr>
+                <tr><td>Слот «уже заняли»</td><td>Календарь или другая заявка заняли пересекающееся время.</td><td>Выбери другой слот; не пытайся освободить его удалением чужого события.</td></tr>
+                <tr><td>AI: не найдена расшифровка</td><td>Jamie ещё не досинхронизировал Transcript либо структура страницы отличается.</td><td>Открой исходник, дождись полной расшифровки, затем «Повторить проверку».</td></tr>
+                <tr><td>AI: неоднозначная сессия/участники</td><td>Система не смогла безопасно сопоставить время или роли.</td><td>Не угадывай и не жми retry без исправления Date/исходника. Передай оператору ссылку на Jamie и Session.</td></tr>
+                <tr><td>AI: обработка трижды завершилась ошибкой</td><td>Автоматические повторы закончились.</td><td>Сообщи оператору; после исправления можно запустить повторную проверку.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout danger"><div class="callout-symbol">!</div><div><strong>Не отправляй в техподдержку текст сессии</strong><p>Для диагностики достаточно времени события, имени базы, ссылки на внутреннюю страницу Notion, короткого ID задачи из сообщения и скриншота ошибки без чувствительного содержимого.</p></div></div>
+        </section>
+
+        <section id="limits" class="guide-section searchable-section">
+          <div class="section-kicker">12 · границы текущего пилота</div>
+          <h2>Чего пока не ждать от системы</h2>
+          <p class="section-intro">Эти пункты важны не как технический список, а как обещания, которые пока нельзя давать себе или клиенту.</p>
+
+          <div class="card-grid">
+            <article class="plain-card"><h4>Нет поздней отмены через бот</h4><p>Менее чем за 24 часа встреча остаётся в расписании; отмена и оплата решаются вручную.</p></article>
+            <article class="plain-card"><h4>Нет автоматического восстановления ссылки</h4><p>Если Zoom-ссылка отсутствует, бот не запускает полноценный сценарий эскалации.</p></article>
+            <article class="plain-card"><h4>Нет отправки AI-резюме клиенту</h4><p>Саммари после review остаётся только во внутреннем Notion.</p></article>
+            <article class="plain-card"><h4>Нет голосовых заметок</h4><p>Клиент должен отправлять заметку текстом.</p></article>
+            <article class="plain-card"><h4>Нет выбора спорного matching в боте</h4><p>Неоднозначную Jamie-сессию или роли говорящих исправляет оператор.</p></article>
+            <article class="plain-card"><h4>Нет гарантированного AI Review view</h4><p>При необходимости фильтруй Sessions вручную по Analysis Status.</p></article>
+            <article class="plain-card"><h4>Нет моментального обновления расписания из Profile</h4><p>Поля рабочего графика читаются при запуске. Изменения согласуй с оператором.</p></article>
+            <article class="plain-card"><h4>Первый полный AI-путь ещё пилотный</h4><p>Кнопки approve/regenerate/reject уже включены, но весь путь Jamie → Session → правка → approve ещё нужно проверить на первых контролируемых сессиях.</p></article>
+          </div>
+        </section>
+
+        <section id="checklist" class="guide-section searchable-section">
+          <div class="section-kicker">13 · можно распечатать</div>
+          <h2>Короткий чек-лист психолога</h2>
+          <p class="section-intro">Этого блока достаточно для ежедневной работы, когда весь подробный гайд уже знаком.</p>
+
+          <div class="checksheet">
+            <div class="checksheet-grid">
+              <div>
+                <h3>Каждый день</h3>
+                <ul class="paper-checks">
+                  <li>Открыла <code>/admin</code></li>
+                  <li>Разобрала «Ждут подтверждения»</li>
+                  <li>Проверила календарь на сегодня</li>
+                  <li>Посмотрела новые Client Notes</li>
+                </ul>
+              </div>
+              <div>
+                <h3>На каждую заявку</h3>
+                <ul class="paper-checks">
+                  <li>Проверила запрос и время</li>
+                  <li>Ответила до deadline</li>
+                  <li>Увидела «Готово»</li>
+                  <li>Убедилась, что календарь обновился</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Перед сессией</h3>
+                <ul class="paper-checks">
+                  <li>В событии есть Zoom-ссылка</li>
+                  <li>Получено устное согласие</li>
+                  <li>Jamie включён только после согласия</li>
+                  <li>Чувствительных данных в календаре нет</li>
+                </ul>
+              </div>
+              <div>
+                <h3>После сессии</h3>
+                <ul class="paper-checks">
+                  <li>В Jamie есть полная расшифровка</li>
+                  <li>Открыт черновик Session</li>
+                  <li>Проверены 4 раздела и quality flags</li>
+                  <li>Выбрано безопасное доступное действие</li>
+                </ul>
+              </div>
+              <div>
+                <h3>При назначении домашки</h3>
+                <ul class="paper-checks">
+                  <li>Выбран правильный Client</li>
+                  <li>Name и Text заполнены</li>
+                  <li>Status = Assigned</li>
+                  <li>Assigned At заполнено</li>
+                  <li>Срок написан в Text, если важен</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Если ошибка</h3>
+                <ul class="paper-checks">
+                  <li>Открыла свежий <code>/admin</code> / <code>/menu</code></li>
+                  <li>Не нажимаю старую кнопку повторно</li>
+                  <li>Не меняю bot-событие вручную</li>
+                  <li>Передаю оператору только безопасные данные</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <strong>PSY Bot · рабочая памятка психолога · версия 1.3</strong><br>
+          Обновлено <time datetime="2026-07-26">26 июля 2026 года</time>. Состояние продукта сверено с активным поведением и production handoff. Памятка описывает фактический текущий контур и отдельно помечает функции, которые ещё не завершены или не подтверждены полным реальным прогоном.
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const notionTargets = [
+        { label: 'Psychologist Profile', url: 'https://www.notion.so/339b1700e62781d9af56dd730c81865e', title: 'Открыть Psychologist Profile в Notion' },
+        { label: 'Профиль терапии', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion, выбрать клиента и перейти в «Профиль терапии»' },
+        { label: 'Прогресс терапии', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion, выбрать клиента и перейти в «Прогресс терапии»' },
+        { label: 'Рабочие заметки', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion и выбрать карточку клиента' },
+        { label: 'Фокус работы', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion и выбрать карточку клиента' },
+        { label: 'Client Notes', url: 'https://www.notion.so/a17a1cbba8104e428c4f4352c024dce4', title: 'Открыть Client Notes в Notion' },
+        { label: 'Jamie Notes', url: 'https://www.notion.so/3a9b1700e62781fb8b5acfaf13f94edf', title: 'Открыть Jamie Notes в Notion' },
+        { label: 'AI Review', url: 'https://www.notion.so/75ee6516b79f4d5daf784d26c1809d07', title: 'Открыть Sessions в Notion и перейти к AI Review' },
+        { label: 'Materials', url: 'https://www.notion.so/bc902bcc90784220b9dc5adf11e5f179', title: 'Открыть Materials в Notion' },
+        { label: 'Homework', url: 'https://www.notion.so/f9179b1fe2364fdba1ffb1f857c1a5c8', title: 'Открыть Homework в Notion' },
+        { label: 'Sessions', url: 'https://www.notion.so/75ee6516b79f4d5daf784d26c1809d07', title: 'Открыть Sessions в Notion' },
+        { label: 'Session', url: 'https://www.notion.so/75ee6516b79f4d5daf784d26c1809d07', title: 'Открыть Sessions в Notion' },
+        { label: 'Clients', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion' },
+        { label: 'Client', url: 'https://www.notion.so/339b1700e627813b9e67ecc26c021d85', title: 'Открыть Clients в Notion' },
+        { label: 'Leads', url: 'https://www.notion.so/339b1700e627814d836ce33069150a88', title: 'Открыть Leads в Notion' },
+        { label: 'Transcript', url: 'https://www.notion.so/3a9b1700e62781fb8b5acfaf13f94edf', title: 'Открыть Jamie Notes в Notion и выбрать запись встречи' }
+      ];
+
+      const linkifyNotionReferences = () => {
+        const root = document.querySelector('main');
+        const targetByLabel = new Map(notionTargets.map((target) => [target.label, target]));
+        const escapedLabels = notionTargets
+          .map((target) => target.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+          .sort((a, b) => b.length - a.length);
+        const pattern = new RegExp(`(${escapedLabels.join('|')})`, 'g');
+        const testPattern = new RegExp(`(${escapedLabels.join('|')})`);
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent || parent.closest('a, script, style, button, textarea')) return NodeFilter.FILTER_REJECT;
+            return testPattern.test(node.nodeValue || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach((node) => {
+          const parts = (node.nodeValue || '').split(pattern);
+          const fragment = document.createDocumentFragment();
+          parts.forEach((part) => {
+            const target = targetByLabel.get(part);
+            if (!target) {
+              fragment.append(document.createTextNode(part));
+              return;
+            }
+            const link = document.createElement('a');
+            link.className = 'notion-link';
+            link.href = target.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.title = target.title;
+            link.textContent = part;
+            fragment.append(link);
+          });
+          node.replaceWith(fragment);
+        });
+      };
+
+      linkifyNotionReferences();
+
+      const input = document.getElementById('guide-search');
+      const clear = document.getElementById('clear-search');
+      const sections = [...document.querySelectorAll('.searchable-section')];
+      const summary = document.getElementById('search-summary');
+      const noMatch = document.getElementById('no-match');
+      const navLinks = [...document.querySelectorAll('#guide-nav a')];
+
+      const normalize = (value) => value.toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+
+      const runSearch = () => {
+        const query = normalize(input.value);
+        clear.style.display = query ? 'block' : 'none';
+        let visible = 0;
+        sections.forEach((section) => {
+          const match = !query || normalize(section.textContent).includes(query);
+          section.classList.toggle('is-hidden', !match);
+          if (match) visible += 1;
+        });
+        summary.style.display = query ? 'block' : 'none';
+        summary.textContent = query ? `Найдено разделов: ${visible}. Поиск: «${input.value.trim()}».` : '';
+        noMatch.style.display = query && visible === 0 ? 'block' : 'none';
+      };
+
+      input.addEventListener('input', runSearch);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          input.value = '';
+          runSearch();
+          input.blur();
+        }
+      });
+      clear.addEventListener('click', () => {
+        input.value = '';
+        runSearch();
+        input.focus();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => {
+              link.setAttribute('aria-current', link.getAttribute('href') === `#${entry.target.id}` ? 'true' : 'false');
+            });
+          });
+        }, { rootMargin: '-15% 0px -72% 0px', threshold: 0 });
+        sections.forEach((section) => observer.observe(section));
+      }
+    })();
+  </script>
+</body>
+</html>
